@@ -3,26 +3,67 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox prefHeight="280.0" prefWidth="380.0" spacing="12.0"
-      xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.demo.Controller.FichaController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-    <children>
-        <Label text="Ficha Médica de la Mascota">
-            <font>
-                <Font name="System Bold" size="16.0" />
-            </font>
-        </Label>
-        <Label fx:id="lblNombre" text="Nombre: " />
-        <Label fx:id="lblEspecie" text="Especie: " />
-        <Label fx:id="lblRaza" text="Raza: " />
-        <Label fx:id="lblDueno" text="Dueño: " />
-        <Button mnemonicParsing="false" onAction="#onVolver" text="Volver" />
-    </children>
-</VBox>
+<BorderPane prefHeight="440.0" prefWidth="580.0"
+            style="-fx-background-color: #F6F8F7;"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.demo.Controller.FichaController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0"
+              style="-fx-background-color: #2E7D6B;"
+              BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="12.0" left="18.0" right="18.0" top="12.0" />
+            </padding>
+            <children>
+                <ImageView fitHeight="56.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@logo-huellas.png" />
+                    </image>
+                </ImageView>
+                <VBox spacing="2.0">
+                    <children>
+                        <Label text="Clínica Huellas"
+                               style="-fx-text-fill: #FFFFFF; -fx-font-size: 22pt; -fx-font-weight: bold;" />
+                        <Label fx:id="lblAlumno" text="Adam Mzouri Setti"
+                               style="-fx-text-fill: #E8EFEA; -fx-font-size: 14pt;" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <Label text="Ficha Médica de la Mascota"
+                       style="-fx-text-fill: #2E7D6B; -fx-font-size: 16pt; -fx-font-weight: bold;" />
+                <Label fx:id="lblNombre" text="Nombre: "
+                       style="-fx-text-fill: #1E2923; -fx-font-size: 14pt;" />
+                <Label fx:id="lblEspecie" text="Especie: "
+                       style="-fx-text-fill: #1E2923; -fx-font-size: 14pt;" />
+                <Label fx:id="lblFechaNacimiento" text="Nacimiento: "
+                       style="-fx-text-fill: #1E2923; -fx-font-size: 14pt;" />
+                <Label fx:id="lblDueno" text="Dueño: "
+                       style="-fx-text-fill: #1E2923; -fx-font-size: 14pt;" />
+                <HBox spacing="10.0">
+                    <padding>
+                        <Insets top="8.0" />
+                    </padding>
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#onVolver" text="Volver"
+                                style="-fx-background-color: #F28C28; -fx-text-fill: #FFFFFF; -fx-font-size: 14pt; -fx-font-weight: bold; -fx-cursor: hand;" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

@@ -13,7 +13,7 @@ public class ClinicaNavigator {
 
     public static final String MASCOTAS_VIEW = "/org/example/demo/mascotas-view.fxml";
     public static final String FICHA_VIEW = "/org/example/demo/ficha-view.fxml";
-    public static final String ALTA_MASCOTA_VIEW = "/org/example/demo/alta-mascota-view.fxml";
+    public static final String ALTA_MASCOTA_VIEW = "/org/example/demo/altaMascota-view.fxml";
 
     private static Stage stagePrincipal;
 
