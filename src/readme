@@ -1,0 +1,20 @@
+# Clínica Huellas — Aplicación JavaFX
+
+Prototipo de escritorio en JavaFX para la gestión básica de mascotas de **Clínica Huellas** (2.º DAM — Desarrollo de Interfaces). Cuenta con tres vistas conectadas mediante `ClinicaNavigator`, datos en memoria sin base de datos ni ficheros y hoja de estilos CSS compartida.
+
+## Estructura del proyecto
+
+- `src/main/java/org/example/demo/launcher/`: `App` y `Launcher` (punto de entrada de la aplicación).
+- `src/main/java/org/example/demo/Controller/`: `ClinicaNavigator`, `MascotasController`, `AltaMascotaController` y `FichaController`.
+- `src/main/java/org/example/demo/model/`: `Mascota` y `Visita`.
+- `src/main/java/org/example/demo/dao/`: `MascotaMemoriaDAO` con datos de ejemplo en memoria.
+- `src/main/resources/org/example/demo/`: `mascotas-view.fxml`, `alta-mascota-view.fxml`, `ficha-view.fxml` y `estilos.css`.
+- `src/main/java/module-info.java`: configuración de módulos JavaFX y exportación/apertura de paquetes.
+
+## Requisitos y ejecución
+
+- **JDK** y **JavaFX** configurados vía Maven (`pom.xml`) en IntelliJ IDEA.
+- Ejecutar desde la clase `org.example.demo.launcher.Launcher`.
+- Si utilizas **JDK 27**, añade en las **VM options** de la configuración de ejecución:
+  ```text
+  --enable-native-access=javafx.graphics

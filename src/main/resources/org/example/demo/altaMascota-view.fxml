@@ -1,38 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.net.URL?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="420.0" spacing="12.0"
-      xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="org.example.demo.Controller.AltaMascotaController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
-    <children>
-        <Label text="Alta de Mascota">
-            <font>
-                <Font name="System Bold" size="16.0" />
-            </font>
-        </Label>
-        <TextField fx:id="txtNombre" promptText="Nombre de la mascota *" />
-        <ComboBox fx:id="cmbEspecie" maxWidth="Infinity" promptText="Especie *" />
-        <DatePicker fx:id="dpFechaNacimiento" maxWidth="Infinity" promptText="Fecha de nacimiento" />
-        <TextField fx:id="txtPropietario" promptText="Propietario / Dueño *" />
-        <TextField fx:id="txtTelefono" promptText="Teléfono (solo números)" />
-        <HBox spacing="10.0">
+<BorderPane prefHeight="540.0" prefWidth="650.0"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.demo.Controller.AltaMascotaController">
+    <stylesheets>
+        <URL value="@../../../estilos.css" />
+    </stylesheets>
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="cabecera-clinica" BorderPane.alignment="CENTER">
             <children>
-                <Button mnemonicParsing="false" onAction="#onGuardar" text="Guardar" />
-                <Button mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
+                <VBox spacing="2.0">
+                    <children>
+                        <Label styleClass="titulo-clinica" text="Clínica Veterinaria" />
+                        <Label fx:id="lblAlumno" styleClass="subtitulo-alumno" text="Adam Mzouri Setti" />
+                    </children>
+                </VBox>
             </children>
         </HBox>
-    </children>
-</VBox>
+    </top>
+    <center>
+        <VBox spacing="12.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <children>
+                <Label styleClass="titulo-seccion" text="Alta de Mascota" />
+                <TextField fx:id="txtNombre" promptText="Nombre de la mascota *" styleClass="campo-texto" />
+                <ComboBox fx:id="cmbEspecie" maxWidth="Infinity" promptText="Especie *" styleClass="campo-texto" />
+                <DatePicker fx:id="dpFechaNacimiento" maxWidth="Infinity" promptText="Fecha de nacimiento" styleClass="campo-texto" />
+                <TextField fx:id="txtPropietario" promptText="Propietario / Dueño *" styleClass="campo-texto" />
+                <TextField fx:id="txtTelefono" promptText="Teléfono (solo números)" styleClass="campo-texto" />
+                <HBox spacing="12.0">
+                    <padding>
+                        <Insets top="8.0" />
+                    </padding>
+                    <children>
+                        <Button mnemonicParsing="false" onAction="#onGuardar" styleClass="boton-naranja" text="Guardar" />
+                        <Button mnemonicParsing="false" onAction="#onCancelar" styleClass="boton-verde" text="Cancelar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

@@ -1,0 +1,90 @@
+.root {
+    -fx-background-color: #F4F7F6;
+    -fx-font-size: 14pt;
+    -fx-text-fill: #222222;
+}
+
+.cabecera-clinica {
+    -fx-background-color: #2E7D6B;
+    -fx-padding: 12 16 12 16;
+}
+
+.titulo-clinica {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 22pt;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-alumno {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 14pt;
+}
+
+.titulo-seccion {
+    -fx-text-fill: #2E7D6B;
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+}
+
+.texto-dato {
+    -fx-text-fill: #222222;
+    -fx-font-size: 14pt;
+}
+
+.campo-texto {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #222222;
+    -fx-font-size: 14pt;
+}
+
+.boton-naranja {
+    -fx-background-color: #F28C28;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.boton-verde {
+    -fx-background-color: #2E7D6B;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+}
+
+.menu-tres-puntos {
+    -fx-background-color: #2E7D6B;
+    -fx-font-size: 16pt;
+    -fx-font-weight: bold;
+}
+
+.menu-tres-puntos .label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.context-menu {
+    -fx-background-color: #FFFFFF;
+}
+
+.menu-item .label {
+    -fx-text-fill: #222222;
+    -fx-font-size: 14pt;
+}
+
+.menu-item:focused {
+    -fx-background-color: #F28C28;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: #FFFFFF;
+}
+
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-font-size: 14pt;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #F28C28;
+}
+
+.table-view .table-row-cell:selected .text {
+    -fx-fill: #FFFFFF;
+}
