@@ -12,7 +12,7 @@ Prototipo de escritorio en JavaFX para la gestión básica de mascotas de **Clí
 - `src/main/resources/org/example/demo/`: `mascotas-view.fxml`, `alta-mascota-view.fxml`, `ficha-view.fxml` y `estilos.css`.
 - `src/main/java/module-info.java`: configuración de módulos JavaFX y exportación/apertura de paquetes.
 - `pom.xml`: configuración de Maven para JavaFX y JDK 27.
-- me faltan H4, H7 y H8 por tiempo, aunque se pueden añadir fácilmente siguiendo el patrón de los demás.
+- me faltan H7 y H8 por tiempo, aunque se pueden añadir fácilmente siguiendo el patrón de los demás.
 - estilos.css para dar estilo visual a la aplicacion, incluyendo colores, fuentes y efectos visuales.gi
 ## Requisitos y ejecución
 
