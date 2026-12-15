@@ -27,7 +27,7 @@ public class ClinicaNavigator {
 
     public static <T> void irA(String rutaFxml, Consumer<T> configuradorControlador) {
         try {
-            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(Navegador.class.getResource(rutaFxml)));
+            FXMLLoader loader = new FXMLLoader(Objects.requireNonNull(ClinicaNavigator.class.getResource(rutaFxml)));
             Parent root = loader.load();
             T controller = loader.getController();
             if (configuradorControlador != null && controller != null) {

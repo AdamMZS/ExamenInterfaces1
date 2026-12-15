@@ -1,80 +1,94 @@
 package org.example.demo.Controller;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.transformation.FilteredList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ContextMenu;
-import javafx.scene.control.MenuItem;
-import javafx.scene.control.TableRow;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import org.example.demo.dao.MascotaMemoriaDAO;
 import org.example.demo.model.Mascota;
 
+import java.time.format.DateTimeFormatter;
+
 public class MascotasController {
+
+    @FXML
+    private TextField txtBuscar;
+
+    @FXML
+    private Button btnFicha;
 
     @FXML
     private TableView<Mascota> tablaMascotas;
 
     @FXML
-    public void initialize() {
-        // Creo el menu contextual (clic derecho)
-        ContextMenu contextMenu = new ContextMenu();
+    private TableColumn<Mascota, String> colNombre;
 
-        MenuItem itemFicha = new MenuItem("Ver Ficha (Ventana 3)");
-        MenuItem itemBaja = new MenuItem("Dar de Baja");
+    @FXML
+    private TableColumn<Mascota, String> colEspecie;
 
-        itemFicha.setOnAction(event -> {
-            Mascota mascotaSeleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
-            if (mascotaSeleccionada != null) {
-                abrirFicha(mascotaSeleccionada);
-            }
-        });
-        //alert
-        itemBaja.setOnAction(event -> {
-            Mascota mascotaSeleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
-            if (mascotaSeleccionada != null) {
-                mostrarAlertaBaja(mascotaSeleccionada);
-            }
-        });
+    @FXML
+    private TableColumn<Mascota, String> colFechaNac;
 
-        contextMenu.getItems().addAll(itemFicha, itemBaja);
+    @FXML
+    private TableColumn<Mascota, String> colDueno;
 
-        tablaMascotas.setRowFactory(tv -> {
-            TableRow<Mascota> row = new TableRow<>();
+    @FXML
+    private TableColumn<Mascota, String> colTelefono;
 
-            // Clic derecho muestra el menú
-            row.contextMenuProperty().bind(
-                    javafx.beans.binding.Bindings.when(row.emptyProperty())
-                            .then((ContextMenu) null)
-                            .otherwise(contextMenu)
-            );
+    private final MascotaMemoriaDAO dao = MascotaMemoriaDAO.getInstance();
+    private final DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    private FilteredList<Mascota> listaFiltrada;
 
-            // Opcional: Doble clic para abrir la ficha directamente
-            row.setOnMouseClicked(event -> {
-                if (event.getClickCount() == 2 && (!row.isEmpty())) {
-                    Mascota mascotaSeleccionada = row.getItem();
-                    abrirFicha(mascotaSeleccionada);
-                }
-            });
+    @FXML
+    private void initialize() {
+        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
+        colEspecie.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEspecie()));
+        colFechaNac.setCellValueFactory(c -> new SimpleStringProperty(
+                c.getValue().getFechaNacimiento() != null
+                        ? c.getValue().getFechaNacimiento().format(formatoFecha)
+                        : "-"));
+        colDueno.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPropietario()));
+        colTelefono.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTelefono()));
 
-            return row;
-        });
+        listaFiltrada = new FilteredList<>(dao.findAll(), m -> true);
+        tablaMascotas.setItems(listaFiltrada);
+
+        txtBuscar.textProperty().addListener((obs, oldVal, newVal) -> filtrar(newVal));
     }
 
-    private void abrirFicha(Mascota mascota) {
-        // Lógica para cambiar a la ventana 3 pasando los datos de la mascota aun no la tengo hecha
-
-
+    private void filtrar(String texto) {
+        String filtro = texto == null ? "" : texto.trim().toLowerCase();
+        listaFiltrada.setPredicate(m -> filtro.isEmpty()
+                || m.getNombre().toLowerCase().contains(filtro)
+                || m.getPropietario().toLowerCase().contains(filtro));
     }
 
-    private void mostrarAlertaBaja(Mascota mascota) {
-        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Dar de baja");
-        alert.setHeaderText("¿Estás seguro de dar de baja a " + mascota.getNombre() + "?");
-        alert.setContentText("Esta acción eliminará el registro del sistema.");
+    @FXML
+    private void onAbrirFicha(ActionEvent event) {
+        Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada == null) {
+            mostrarAviso("Selecciona una mascota de la tabla para ver su ficha.");
+            return;
+        }
+        ClinicaNavigator.irA(ClinicaNavigator.FICHA_VIEW,
+                (FichaController ctrl) -> ctrl.setMascota(seleccionada));
+    }
 
-        alert.showAndWait().ifPresent(response -> {
-            if (response == javafx.scene.control.ButtonType.OK) {
-                // Eliminar de la lista o base de datos
-                tablaMascotas.getItems().remove(mascota);
-            }
-        });
+    @FXML
+    private void onIrAltaMascota(ActionEvent event) {
+        ClinicaNavigator.irA(ClinicaNavigator.ALTA_MASCOTA_VIEW);
+    }
+
+    private void mostrarAviso(String mensaje) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Aviso");
+        alert.setHeaderText(null);
+        alert.setContentText(mensaje);
+        alert.showAndWait();
     }
 }

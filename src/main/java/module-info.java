@@ -1,19 +1,15 @@
 module org.example.demo {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.media;
+    requires javafx.swing;
 
-    requires org.controlsfx.controls;
-    requires com.dlsc.formsfx;
-    requires net.synedra.validatorfx;
-    requires org.kordamp.ikonli.javafx;
-    requires org.kordamp.bootstrapfx.core;
-    requires eu.hansolo.tilesfx;
-    requires com.almasb.fxgl.all;
-
-    // Permite que JavaFX acceda a la clase principal
     opens org.example.demo to javafx.fxml;
+    opens org.example.demo.Controller to javafx.fxml;
+    opens org.example.demo.model to javafx.base;
+    opens org.example.demo.launcher to javafx.fxml;
 
-
-    // Permite que JavaFX acceda a tus controladores (¡Muy importante!)
-    opens org.example.demo.controller to javafx.fxml;
+    exports org.example.demo.launcher;
+    exports org.example.demo.Controller;
+    exports org.example.demo.model;
 }

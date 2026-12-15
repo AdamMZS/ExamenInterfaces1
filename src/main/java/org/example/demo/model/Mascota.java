@@ -2,11 +2,9 @@ package org.example.demo.model;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import lombok.Data;
 
 import java.time.LocalDate;
 
-@Data
 public class Mascota {
     private String nombre;
     private String especie;
@@ -24,10 +22,20 @@ public class Mascota {
     }
 
     public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
     public String getEspecie() { return especie; }
+    public void setEspecie(String especie) { this.especie = especie; }
+
     public LocalDate getFechaNacimiento() { return fechaNacimiento; }
+    public void setFechaNacimiento(LocalDate fechaNacimiento) { this.fechaNacimiento = fechaNacimiento; }
+
     public String getPropietario() { return propietario; }
+    public void setPropietario(String propietario) { this.propietario = propietario; }
+
     public String getTelefono() { return telefono; }
+    public void setTelefono(String telefono) { this.telefono = telefono; }
+
     public ObservableList<Visita> getVisitas() { return visitas; }
 
     public double getTotalVisitas() {

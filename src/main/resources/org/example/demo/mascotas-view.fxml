@@ -44,12 +44,10 @@
             <columns>
                 <TableColumn fx:id="colNombre" prefWidth="140.0" text="Nombre" />
                 <TableColumn fx:id="colEspecie" prefWidth="120.0" text="Especie" />
-                <TableColumn fx:id="colRaza" prefWidth="140.0" text="Raza" />
-                <TableColumn fx:id="colDueno" prefWidth="180.0" text="Dueño" />
+                <TableColumn fx:id="colFechaNac" prefWidth="130.0" text="Nacimiento" />
+                <TableColumn fx:id="colDueno" prefWidth="160.0" text="Dueño" />
+                <TableColumn fx:id="colTelefono" prefWidth="120.0" text="Teléfono" />
             </columns>
-            <BorderPane.margin>
-                <Insets bottom="15.0" left="15.0" right="15.0" />
-            </BorderPane.margin>
         </TableView>
     </center>
 </BorderPane>
