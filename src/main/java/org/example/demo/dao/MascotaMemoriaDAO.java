@@ -67,4 +67,5 @@ public class MascotaMemoriaDAO {
     public void addVisita(Mascota mascota, Visita visita) {
         mascota.getVisitas().add(visita);
     }
+
 }
