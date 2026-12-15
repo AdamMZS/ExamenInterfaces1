@@ -1,0 +1,74 @@
+package org.example.demo.dao;
+
+import org.example.demo.model.Mascota;
+import org.example.demo.model.Visita;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
+import java.time.LocalDate;
+
+public class MascotaMemoriaDAO {
+
+    private static MascotaMemoriaDAO instancia;
+    private final ObservableList<Mascota> mascotas = FXCollections.observableArrayList();
+
+    private MascotaMemoriaDAO() {
+        cargarDatosEjemplo();
+    }
+
+    public static MascotaMemoriaDAO getInstance() {
+        if (instancia == null) {
+            instancia = new MascotaMemoriaDAO();
+        }
+        return instancia;
+    }
+
+    private void cargarDatosEjemplo() {
+        Mascota m1 = new Mascota("Thor", "Perro", LocalDate.of(2025, 2, 14), "Elena Gómez", "611111222");
+        m1.getVisitas().addAll(
+                new Visita(LocalDate.of(2026, 1, 12), "Vacunación anual", 60.0),
+                new Visita(LocalDate.of(2026, 3, 5), "Revisión y desparasitación", 45.0)
+        );
+
+        Mascota m2 = new Mascota("Misu", "Gato", LocalDate.of(2024, 10, 1), "David Pérez", "611333444");
+        m2.getVisitas().add(
+                new Visita(LocalDate.of(2026, 2, 20), "Limpieza dental", 95.0)
+        );
+
+        Mascota m3 = new Mascota("Piolín", "Ave", LocalDate.of(2025, 5, 19), "Sara Navarro", "611555666");
+        m3.getVisitas().add(
+                new Visita(LocalDate.of(2026, 1, 30), "Revisión de plumaje y uñas", 35.0)
+        );
+
+        Mascota m4 = new Mascota("Rocky", "Perro", LocalDate.of(2023, 7, 9), "Pablo Torres", "611777888");
+
+        Mascota m5 = new Mascota("Nube", "Gato", LocalDate.of(2025, 1, 22), "Marta Díaz", "611999000");
+        m5.getVisitas().add(
+                new Visita(LocalDate.of(2026, 3, 10), "Analítica general", 80.0)
+        );
+
+        Mascota m6 = new Mascota("Coco", "Conejo", LocalDate.of(2025, 8, 4), "Rubén Castro", "611222333");
+
+        mascotas.addAll(m1, m2, m3, m4, m5, m6);
+    }
+
+    public ObservableList<Mascota> findAll() {
+        return mascotas;
+    }
+
+    public void save(Mascota mascota) {
+        mascotas.add(mascota);
+    }
+
+    public void delete(Mascota mascota) {
+        mascotas.remove(mascota);
+    }
+
+    public void addVisita(Mascota mascota, Visita visita) {
+        mascota.getVisitas().add(visita);
+    }
+
+    public double getTotalFacturado() {
+        return mascotas.stream().mapToDouble(Mascota::getTotalVisitas).sum();
+    }
+}
