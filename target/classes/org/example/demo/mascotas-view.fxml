@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="450.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.demo.Controller.MascotasController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="15.0" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            <children>
+                <Label text="Listado de Mascotas">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="txtBuscar" prefWidth="300.0" promptText="Filtrar por nombre o dueño..." />
+            </children>
+        </HBox>
+    </top>
+    <center>
+        <TableView fx:id="tablaMascotas" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="colNombre" prefWidth="130.0" text="Nombre" />
+                <TableColumn fx:id="colEspecie" prefWidth="110.0" text="Especie" />
+                <TableColumn fx:id="colRaza" prefWidth="130.0" text="Raza" />
+                <TableColumn fx:id="colDueno" prefWidth="150.0" text="Dueño" />
+            </columns>
+            <BorderPane.margin>
+                <Insets bottom="15.0" left="15.0" right="15.0" />
+            </BorderPane.margin>
+        </TableView>
+    </center>
+</BorderPane>

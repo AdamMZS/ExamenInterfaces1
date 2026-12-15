@@ -1,4 +1,4 @@
-package org.example.demo;
+package org.example.demo.launcher;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;

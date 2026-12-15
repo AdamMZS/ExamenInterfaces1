@@ -10,6 +10,10 @@ module org.example.demo {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
 
+    // Permite que JavaFX acceda a la clase principal
     opens org.example.demo to javafx.fxml;
-    exports org.example.demo;
+
+
+    // Permite que JavaFX acceda a tus controladores (¡Muy importante!)
+    opens org.example.demo.controller to javafx.fxml;
 }
