@@ -35,6 +35,7 @@
                 <MenuButton mnemonicParsing="false" styleClass="menu-tres-puntos" text="⋮">
                     <items>
                         <MenuItem mnemonicParsing="false" onAction="#onIrAltaMascota" text="Añadir" />
+                        <MenuItem mnemonicParsing="false" onAction="#onEliminarMascota" text="Eliminar" />
                     </items>
                 </MenuButton>
             </children>

@@ -93,4 +93,11 @@ public class MascotasController {
         alert.setContentText(mensaje);
         alert.showAndWait();
     }
+    @FXML
+    private void onEliminarMascota() {
+        Mascota seleccionada = tablaMascotas.getSelectionModel().getSelectedItem();
+        if (seleccionada != null) {
+            MascotaMemoriaDAO.getInstance().delete(seleccionada);
+        }
+    }
 }
