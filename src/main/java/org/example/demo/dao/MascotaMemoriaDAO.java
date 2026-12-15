@@ -22,7 +22,7 @@ public class MascotaMemoriaDAO {
         }
         return instancia;
     }
-
+    //Ejemplos de datos ya que no hay base de datos se inician por constructor, aunque me faltan H4 H7 y H8 por tiempo
     private void cargarDatosEjemplo() {
         Mascota m1 = new Mascota("Thor", "Perro", LocalDate.of(2022, 5, 14), "Elena Gómez", "611111222", 45.0, "Revisión y desparasitación");
         m1.getVisitas().addAll(
