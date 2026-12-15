@@ -8,10 +8,15 @@ import java.time.format.DateTimeFormatter;
 
 public class FichaController {
 
-    @FXML private Label lblNombre;
-    @FXML private Label lblEspecie;
-    @FXML private Label lblFechaNacimiento;
-    @FXML private Label lblDueno;
+    public Label lblRaza;
+    @FXML
+    private Label lblNombre;
+    @FXML
+    private Label lblEspecie;
+    @FXML
+    private Label lblFechaNacimiento;
+    @FXML
+    private Label lblDueno;
 
     private final DateTimeFormatter formatoFecha = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
